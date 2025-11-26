@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Case {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  status      String   @default("Pending") // Pending, Closed, In Progress
+  filingDate  DateTime @default(now())
+  hearingDate DateTime?
+  type        String   // Civil, Criminal, etc.
+  tags        String   // Comma separated tags for basic matching
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Judgment {
+  id        String   @id @default(uuid())
+  title     String
+  summary   String
+  court     String   // Supreme Court, High Court
+  date      DateTime
+  outcome   String
+  tags      String   // Comma separated tags for matching
+  createdAt DateTime @default(now())
+}
